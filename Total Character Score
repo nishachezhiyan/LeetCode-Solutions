@@ -1,0 +1,18 @@
+class Solution {
+public:
+    int calculateScore(string word, string chars, vector<int>& limits) {
+        int freq[256]={0};
+        for(int i=0;i<word.length();i++){
+            char ch=word[i];
+            freq[ch]++;
+        }
+        int total=0;
+        for(int i=0;i<chars.length();i++){
+            char ch=chars[i];
+            int count =freq[ch];
+            total+=min(count,limits[i]);
+            
+        }
+        return total; 
+    }
+};
